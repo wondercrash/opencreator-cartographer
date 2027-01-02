@@ -13,6 +13,16 @@ Use a Cartographer V4 with OpenCreator on the Creator 5, for fast bed meshes.
 - Bed meshes will now use the Cartographer by default.
 - Run `CARTOGRAPHER_SCAN_CALIBRATE` and `SAVE_CONFIG` again after moving the Cartographer or the stock probe, or updating the Cartographer's firmware.
 
+## Axis twist compensation
+
+Optional. If scans are tilted or bent compared with a stock probe mesh (`BED_MESH_CALIBRATE PROBE=probe`), this corrects them to match it:
+
+1. Put the build plate on and heat the bed to the temperature you print at most, for at least 15 minutes. The same correction is used at every temperature.
+2. Run `CARTOGRAPHER_AXIS_TWIST_COMPENSATION`. It docks any tool, homes, then measures 25 points with the Cartographer and again with the stock probe.
+3. Run `SAVE_CONFIG`, then make a new bed mesh.
+
+To undo it, or before removing the plugin, delete the `[axis_twist_compensation cartographer]` section from the end of `printer.cfg` and restart Klipper.
+
 ## Settings
 
 `plugins/cartographer.cfg` lists every setting and what it does. Updates replace that file, so put your changes in `cartographer-override.cfg` next to `printer.cfg`, then restart Klipper.

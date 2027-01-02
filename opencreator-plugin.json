@@ -1,7 +1,7 @@
 {
   "id": "cartographer",
   "name": "Cartographer probe",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Fast bed meshes with a Cartographer V4 USB eddy probe, with the stock probe tapping the edges.",
   "author": "OpenCreator",
   "klippy_extras": ["klippy/cartographer.py", "klippy/cartographer_edges.py"],

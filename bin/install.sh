@@ -31,6 +31,8 @@ fail() {
 # [probe], and Cartographer doesn't load without numpy
 grep -q '^class ProbeList' "$OC_KLIPPER_DIR/klippy/extras/probe.py" 2>/dev/null ||
     fail "this Kalico ($OC_KLIPPER_DIR) doesn't support more than one probe; update OpenCreator first"
+grep -q '^class ProbeCompensation' "$OC_KLIPPER_DIR/klippy/extras/axis_twist_compensation.py" 2>/dev/null ||
+    fail "this Kalico ($OC_KLIPPER_DIR) can't correct one probe to match another; update OpenCreator first"
 "$python" -c 'import numpy' 2>/dev/null || fail "Klippy's Python ($python) has no numpy, which Cartographer needs"
 
 mkdir -p "$OC_PLUGIN_DATA" || fail "can't create $OC_PLUGIN_DATA"

@@ -185,6 +185,12 @@ check "old Kalico: says why" has "doesn't support more than one probe"
 check "old Kalico: nothing downloaded" pip_not_run
 
 printf 'class ProbeList:\n    pass\n' > "$probe_py"
+install
+check "Kalico without probe maps: fails" [ "$code" != 0 ]
+check "Kalico without probe maps: says why" has "can't correct one probe to match another"
+check "Kalico without probe maps: nothing downloaded" pip_not_run
+
+printf 'class ProbeCompensation:\n    pass\n' > "$oc/klipper/klipper/klippy/extras/axis_twist_compensation.py"
 printf 'raise ImportError("no numpy here")\n' > "$stubs/numpy.py"
 install
 check "no numpy: fails" [ "$code" != 0 ]
