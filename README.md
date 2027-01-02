@@ -15,9 +15,11 @@ Use a Cartographer V4 with OpenCreator on the Creator 5, for fast bed meshes.
 
 ## Axis twist compensation
 
-Optional. If scans are tilted or bent compared with a stock probe mesh (`BED_MESH_CALIBRATE PROBE=probe`), this corrects them to match it:
+The carriage can tilt slightly as it moves, which makes the Cartographer read a bit too high or low in some parts of the bed. This measures those errors with the stock probe and corrects them in every scan.
 
-1. Put the build plate on and heat the bed to the temperature you print at most, for at least 15 minutes. The same correction is used at every temperature.
+It's optional, and the difference is usually small. It's worth trying if your first layer is uneven in the same places every time, even with a new bed mesh.
+
+1. Put the build plate on, heat the bed to the temperature you use most often, and let it heatsoak.
 2. Run `CARTOGRAPHER_AXIS_TWIST_COMPENSATION`. It docks any tool, homes, then measures 25 points with the Cartographer and again with the stock probe.
 3. Run `SAVE_CONFIG`, then make a new bed mesh.
 
